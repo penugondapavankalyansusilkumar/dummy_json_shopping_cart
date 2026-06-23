@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Information</title>
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<div id="details"></div>
+
+<script>
+
+async function loadData(){
+
+    const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+    const id = params.get("id");
+
+    let response =
+    await fetch(
+    `https://dummyjson.com/products/${id}`
+    );
+
+    let product =
+    await response.json();
+
+    document.getElementById("details")
+    .innerHTML = `
+
+    <div class="item-card"
+    style="width:60%;margin:50px auto">
+
+        <img src="${product.thumbnail}">
+
+        <div class="item-info">
+
+            <h2>${product.title}</h2>
+
+            <p>${product.description}</p>
+
+            <h3>$${product.price}</h3>
+
+            <p>Category:
+            ${product.category}</p>
+
+            <br>
+
+            <a href="shop.html">
+            Back to Products
+            </a>
+
+        </div>
+
+    </div>`;
+}
+
+loadData();
+
+</script>
+
+</body>
+</html>
